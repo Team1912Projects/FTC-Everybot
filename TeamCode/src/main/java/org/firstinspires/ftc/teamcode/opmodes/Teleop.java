@@ -22,11 +22,13 @@ import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 import org.firstinspires.ftc.teamcode.subsystems.PinPoint;
 import org.firstinspires.ftc.teamcode.commands.IntakeIn;
 import org.firstinspires.ftc.teamcode.commands.RunShooter;
+import org.firstinspires.ftc.teamcode.utils.Constants;
 
 @TeleOp
 public class Teleop extends OpMode{
 
     private Robot robot;
+    private Constants constants;
     final private ElapsedTime teleopTimer = new ElapsedTime();
     final private ElapsedTime blinkTimer = new ElapsedTime();
     boolean endGameWarning = false;
@@ -99,7 +101,8 @@ public class Teleop extends OpMode{
     @Override
     public void loop() {
         CommandScheduler.getInstance().run();
-        Shooter.INSTANCE.setRPM();
+        constants.setRPM(); //if shooter doesnt work it cuz of this
+        //Shooter.INSTANCE.setRPM();
         PinPoint.INSTANCE.logPose();
 
         if (teleopTimer.seconds() >= 80. & teleopTimer.seconds() <= 90.) {

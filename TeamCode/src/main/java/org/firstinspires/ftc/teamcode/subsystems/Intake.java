@@ -2,65 +2,52 @@ package org.firstinspires.ftc.teamcode.subsystems;
 
 import com.seattlesolvers.solverslib.command.SubsystemBase;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.utils.Constants;
 
 public class Intake extends SubsystemBase {
     Robot robot;
+    Constants constants;
+    public static final Intake INSTANCE = new Intake();
+    private Intake() { }
     public Intake(Robot robot) {
         this.robot = robot;
     }
-    public static final Intake INSTANCE = new Intake();
-    private Intake() { }
-
-
-
-
-    private double INTAKE_OUT_POWER = 0.59;
-    private double INTAKE_IN_POWER = -1.0;
-    private int INTAKE_STOW_FLOWER = 0;
-    private double INTAKE_OFF = 0;
-
-    private double RAMP_DOWN = -5;
-    private double RAMP_UP = 0;
-    private double RAMP_POLLEN_ONLY = 2.5;
-
     public void intakeIn(){
-        robot.intakeMotor.setVelocity(INTAKE_IN_POWER);
+        robot.intakeMotor.setVelocity(constants.INTAKEON);
     }
 
     public void intakeOut(){
-        robot.intakeMotor.setVelocity(INTAKE_OUT_POWER);
+        robot.intakeMotor.setVelocity(constants.INTAKEOUT);
     }
 
     public void intakeStowFlower(){
-        robot.intakeMotor.setTargetPosition(INTAKE_STOW_FLOWER);
+        robot.intakeMotor.setTargetPosition(constants.STOWFLOWER);
     }
 
-    public void intakeOff(){robot.intakeMotor.setVelocity(INTAKE_OFF);}
+    public void intakeOff(){robot.intakeMotor.setVelocity(constants.INTAKEOFF);}
     public void rampDown() {
         double x = robot.rampServoLeft.get();
-        robot.rampServoLeft.set(x + RAMP_DOWN);
+        robot.rampServoLeft.set(x + constants.RAMPDOWN);
 
         x = robot.rampServoRight.get();
-        robot.rampServoRight.set(x + RAMP_DOWN);
+        robot.rampServoRight.set(x + constants.RAMPDOWN);
 
     }
-
     public void rampUp() {
         double x = robot.rampServoLeft.get();
-        robot.rampServoLeft.set(x - RAMP_DOWN);
+        robot.rampServoLeft.set(x - constants.RAMPUP);
 
         x = robot.rampServoRight.get();
-        robot.rampServoRight.set(x - RAMP_DOWN);
+        robot.rampServoRight.set(x - constants.RAMPUP);
     }
 
     public void rampPollen() {
         double x = robot.rampServoLeft.get();
-        robot.rampServoLeft.set(x + RAMP_POLLEN_ONLY);
+        robot.rampServoLeft.set(x + constants.RAMPPOLLEN);
 
         x = robot.rampServoRight.get();
-        robot.rampServoRight.set(x + RAMP_POLLEN_ONLY);
+        robot.rampServoRight.set(x + constants.RAMPPOLLEN);
     }
-
 
     public void init(Robot robot) {
 
