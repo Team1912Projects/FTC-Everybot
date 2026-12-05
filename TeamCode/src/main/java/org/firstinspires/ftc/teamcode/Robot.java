@@ -16,6 +16,10 @@ import com.seattlesolvers.solverslib.drivebase.MecanumDrive;
 
 
 public class Robot {
+    private static final Robot inst = new Robot();
+
+    public Robot() {}
+
     public Telemetry telemetry;
     public MecanumDrive drive;
     public MotorEx intakeMotor;
@@ -50,6 +54,9 @@ public class Robot {
 
         RevIMU imu = new RevIMU(hardwareMap);
         imu.init();
+    }
+    public static Robot get() {
+        return inst;
     }
 
 

@@ -17,7 +17,7 @@ public class ShooterTuner {
     PIDController pidc = new PIDController(0, 0, 0);
     SimpleMotorFeedforward ff = new SimpleMotorFeedforward(0, 0, 0);
 
-    public double kP = 0.007;
+    public double kP = 0.0025;
     public double kI = 0.0;
     public double kD = 0.0;
     public double kS = 0.00;

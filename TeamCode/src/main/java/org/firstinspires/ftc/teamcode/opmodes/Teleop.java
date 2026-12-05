@@ -5,6 +5,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import com.seattlesolvers.solverslib.command.Commands;
+import com.seattlesolvers.solverslib.command.InstantCommand;
 import com.seattlesolvers.solverslib.command.button.Button;
 import com.seattlesolvers.solverslib.command.button.GamepadButton;
 import com.seattlesolvers.solverslib.gamepad.GamepadEx;
@@ -22,13 +23,11 @@ import org.firstinspires.ftc.teamcode.subsystems.Odometry;
 import org.firstinspires.ftc.teamcode.subsystems.PinPoint;
 import org.firstinspires.ftc.teamcode.commands.IntakeIn;
 import org.firstinspires.ftc.teamcode.commands.RunShooter;
-import org.firstinspires.ftc.teamcode.utils.Constants;
 
 @TeleOp
 public class Teleop extends OpMode{
 
     private Robot robot;
-    private Constants constants;
     final private ElapsedTime teleopTimer = new ElapsedTime();
     final private ElapsedTime blinkTimer = new ElapsedTime();
     boolean endGameWarning = false;
@@ -40,10 +39,7 @@ public class Teleop extends OpMode{
         robot = new Robot(hardwareMap, telemetry);
 
         driverOp = new GamepadEx(gamepad1);
-        Button IntakeIn = new GamepadButton(
-                driverOp, GamepadKeys.Button.A
-        );
-        IntakeIn.whenPressed(new IntakeIn());
+
 
         telemetry.addData(">", "Initializing hardware.");
         telemetry.update();
@@ -59,14 +55,14 @@ public class Teleop extends OpMode{
         driverOp.getGamepadButton(GamepadKeys.Button.X)
                 .whenActive(new IntakeIn());
 
-        driverOp.getGamepadButton(GamepadKeys.Button.Y)
+      /*  driverOp.getGamepadButton(GamepadKeys.Button.Y)
                 .whenPressed(new rampDown());
 
         driverOp.getGamepadButton(GamepadKeys.Button.B)
                 .whenPressed(new rampPollen());
 
         driverOp.getGamepadButton(GamepadKeys.Button.A)
-                .whenPressed(new rampUp());
+                .whenPressed(new rampUp());*/
 
         driverOp.getGamepadButton(GamepadKeys.Button.RIGHT_BUMPER)
                 .whenActive(new RunShooter());
@@ -101,8 +97,7 @@ public class Teleop extends OpMode{
     @Override
     public void loop() {
         CommandScheduler.getInstance().run();
-        constants.setRPM(); //if shooter doesnt work it cuz of this
-        //Shooter.INSTANCE.setRPM();
+        Shooter.INSTANCE.setRPM();
         PinPoint.INSTANCE.logPose();
 
         if (teleopTimer.seconds() >= 80. & teleopTimer.seconds() <= 90.) {
@@ -114,6 +109,14 @@ public class Teleop extends OpMode{
                 gamepad1.rumble(250);
             }
         }
+        /*if (driverOp.getButton(GamepadKeys.Button.RIGHT_BUMPER)) {
+            //CommandScheduler.getInstance().schedule(new InstantCommand(() -> Intake.INSTANCE.intakeIn()));
+            //Intake.INSTANCE.intakeIn();
+            telemetry.addLine("Intake On");
+            telemetry.addData("speed",robot.intakeMotor.get());
+        }
+        else{Intake.INSTANCE.intakeOff();
+        }*/
         if (driverOp.getButton(GamepadKeys.Button.Y)) {
             telemetry.addLine("Ramp: down");
 
@@ -134,9 +137,9 @@ public class Teleop extends OpMode{
         if (!FIELD_CENTRIC) {
             // optional fourth parameter for squared inputs
             robot.drive.driveRobotCentric(
-                    driverOp.getLeftX(),
-                    driverOp.getLeftY(),
-                    driverOp.getRightX(),
+                    -driverOp.getLeftX(),
+                    -driverOp.getLeftY(),
+                    -driverOp.getRightX(),
                     false
             );
         } else {

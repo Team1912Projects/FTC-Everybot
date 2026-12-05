@@ -6,11 +6,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
 public class rampPollen extends CommandBase {
 
-    Intake intake;
-
     public rampPollen() {
-
-        addRequirements(intake);
+        addRequirements(Intake.INSTANCE);
     }
 
     @Override
@@ -18,7 +15,7 @@ public class rampPollen extends CommandBase {
 
     @Override
     public void execute() {
-        intake.rampPollen();
+        Intake.INSTANCE.rampPollen();
     }
 
     @Override

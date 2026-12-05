@@ -6,11 +6,10 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
 public class IntakeOut extends CommandBase {
-    Intake intake;
 
     public IntakeOut(){
 
-        addRequirements(intake);
+        addRequirements(Intake.INSTANCE);
 
     }
 

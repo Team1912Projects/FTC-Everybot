@@ -6,11 +6,10 @@ import com.seattlesolvers.solverslib.command.CommandBase;
 import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
 public class IntakeIn extends CommandBase {
-    Intake intake;
 
     public IntakeIn(){
 
-        addRequirements(intake);
+        addRequirements(Intake.INSTANCE);
 
     }
 
@@ -24,12 +23,12 @@ public class IntakeIn extends CommandBase {
 
     @Override
     public void end(boolean interrupted) {
-        Intake.INSTANCE.intakeStowFlower();
+        Intake.INSTANCE.intakeOff();
     }
 
     @Override
     public boolean isFinished() {
-        return false;
+        return true;
     }
 
 }

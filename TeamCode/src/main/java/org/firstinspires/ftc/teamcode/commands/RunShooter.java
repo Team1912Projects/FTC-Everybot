@@ -5,11 +5,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Shooter;
 
 
 public class RunShooter extends CommandBase {
-    Shooter shooter;
-
     public RunShooter(){
-
-        addRequirements(shooter);
+        addRequirements(Shooter.INSTANCE);
     }
 
 
@@ -18,14 +15,14 @@ public class RunShooter extends CommandBase {
 
     @Override
     public void execute() {
-        shooter.shooterOn();
-        shooter.kickeron();
+        Shooter.INSTANCE.shooterOn();
+        Shooter.INSTANCE.kickeron();
     }
 
     @Override
     public void end(boolean interrupted) {
-        shooter.shooterOff();
-        shooter.kickeroff();
+        Shooter.INSTANCE.shooterOff();
+        Shooter.INSTANCE.kickeroff();
     }
 
     @Override

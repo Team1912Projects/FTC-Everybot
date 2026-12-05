@@ -6,11 +6,8 @@ import org.firstinspires.ftc.teamcode.subsystems.Intake;
 
 public class rampUp extends CommandBase {
 
-    Intake intake;
-
     public rampUp() {
-
-        addRequirements(intake);
+        addRequirements(Intake.INSTANCE);
     }
 
     @Override
@@ -18,7 +15,7 @@ public class rampUp extends CommandBase {
 
     @Override
     public void execute() {
-        intake.rampUp();
+        Intake.INSTANCE.rampUp();
     }
 
     @Override
